@@ -1,0 +1,24 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+credentials/
+secrets/
+*.pem
+*.key
+
+# Private workflow exports
+*-private.json
+*-credentials.json
+
+# Local n8n data
+.n8n/
+n8n_data/
+intelflow_n8n_data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Operating system files
+.DS_Store
+Thumbs.db
