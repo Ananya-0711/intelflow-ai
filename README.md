@@ -25,6 +25,7 @@
 [Overview](#-overview) •
 [Features](#-key-features) •
 [Architecture](#-system-architecture) •
+[Demonstration](#-project-demonstration) •
 [Setup](#-installation--setup) •
 [Docker](#-docker-deployment) •
 [Roadmap](#-future-roadmap)
@@ -39,7 +40,7 @@
 
 The system automatically collects news from multiple RSS sources, preprocesses the collected data, and leverages Google Gemini to identify important developments in artificial intelligence, machine learning, enterprise analytics, and automation.
 
-Instead of manually browsing multiple news platforms, users receive a professionally formatted intelligence newsletter directly in their inbox every morning.
+Instead of manually browsing multiple news platforms, users can receive a professionally formatted intelligence newsletter directly in their inbox every morning.
 
 The project combines **workflow automation, data preprocessing, generative AI, enterprise intelligence, and execution monitoring** into a single end-to-end pipeline.
 
@@ -76,7 +77,9 @@ IntelFlow AI addresses these challenges through automated information collection
 | 📝 Interview Preparation | Generates three technical interview questions |
 | 📧 HTML Newsletter | Delivers professionally formatted email reports |
 | 📈 Execution Monitoring | Maintains execution logs in Google Sheets |
-| 🚨 Error Notifications | Provides failure alerts through an Error Trigger |
+| 🚨 Error Notifications | Configured failure alerts through an Error Trigger |
+| 🐳 Self-Hosted Deployment | Runs independently using Docker |
+| 💾 Persistent Storage | Preserves workflow data through Docker volumes |
 
 ---
 
@@ -177,7 +180,7 @@ The Error Trigger is associated with the main workflow through n8n workflow sett
 
 ### 01 — Automated Scheduling
 
-The Schedule Trigger is configured to initiate the workflow every morning at **8:00 AM IST**, eliminating the need for manual execution.
+The Schedule Trigger is configured to initiate the workflow every morning at **8:00 AM IST**, eliminating the need for manual execution when the hosting environment is running.
 
 ### 02 — Multi-Source News Ingestion
 
@@ -217,7 +220,7 @@ Aggregate into JSON
 
 The aggregated dataset contains article titles, links, publication dates, and available content snippets.
 
-Limiting the input to 30 articles helps control the amount of data sent to the language model.
+Limiting the input to 30 articles helps control the amount of data sent to the language model, reducing unnecessary token consumption.
 
 ### 04 — AI Intelligence Generation
 
@@ -259,7 +262,7 @@ The AI-generated report is delivered as an HTML email newsletter containing:
 - Original article links
 - Technical interview corner
 
-The enterprise impact section explores potential applications for enterprise analytics organizations such as Teradata.
+The enterprise impact section explores potential applications and implications for enterprise analytics organizations such as Teradata.
 
 ### 06 — Execution Monitoring
 
@@ -267,7 +270,7 @@ Google Sheets acts as a lightweight execution monitoring system.
 
 | Field | Description |
 |---|---|
-| Execution_ID | Unique workflow execution identifier |
+| Execution_ID | Workflow execution identifier within an n8n instance |
 | Date | Execution date |
 | Time | Execution time |
 | Articles_Analyzed | Number of articles supplied to Gemini |
@@ -288,6 +291,128 @@ An Error Trigger branch is configured to send an automated failure notification 
 
 This improves operational visibility and helps identify failed workflow executions.
 
+The notification format and email delivery have been tested using sample error data. Automatic failure-trigger validation remains pending.
+
+---
+
+## 📸 Project Demonstration
+
+The following screenshots demonstrate IntelFlow AI's end-to-end execution, AI-generated intelligence reports, execution monitoring, error notifications, and self-hosted Docker deployment.
+
+### 🔄 End-to-End Automation Workflow
+
+Successfully executed on a self-hosted n8n Docker instance, integrating multiple RSS sources, data preprocessing, Google Gemini, Gmail SMTP, and Google Sheets.
+
+![Automation Workflow](screenshots/workflow.png)
+
+#### Execution Statistics
+
+<div align="center">
+
+| Processing Stage | Article Count |
+|---|---:|
+| Raw articles collected | 1,589 |
+| Articles after 24-hour filtering | 102 |
+| Articles after deduplication | 102 |
+| Articles supplied to Gemini | 30 |
+| Intelligence stories generated | 5 |
+
+</div>
+
+The preprocessing pipeline reduced the number of articles submitted to the LLM by approximately **98.1%** in this execution, helping control input volume and processing costs.
+
+---
+
+### 📰 AI-Generated Intelligence Newsletter
+
+A professionally formatted HTML newsletter containing an executive summary, categorized AI developments, relevance scores, enterprise insights, and original article links.
+
+![Newsletter Overview](screenshots/newsletter-overview.png)
+
+<details>
+<summary><b>📖 View Complete Intelligence Report</b></summary>
+
+### 1. AI Regulation
+
+![AI Regulation](screenshots/newsletter-article-1.png)
+
+### 2. AI Agents
+
+![AI Agents](screenshots/newsletter-article-2.png)
+
+### 3. Enterprise AI
+
+![Enterprise AI](screenshots/newsletter-article-3.png)
+
+### 4. AI Research
+
+![AI Research](screenshots/newsletter-article-4.png)
+
+### 5. Real-World AI Deployment
+
+![AI Deployment](screenshots/newsletter-article-5.png)
+
+</details>
+
+---
+
+### 🧠 Technical Interview Corner
+
+Context-aware technical interview questions generated from the latest AI developments, connecting theoretical knowledge with real-world enterprise applications.
+
+![Technical Interview Corner](screenshots/interview-corner.png)
+
+---
+
+### 📊 Execution Monitoring
+
+Google Sheets-based execution tracking records execution identifiers, timestamps, article counts, and SMTP submission status.
+
+<div align="center">
+
+<img src="screenshots/execution-logs.png" alt="Execution Logs" width="850"/>
+
+</div>
+
+The demonstrated execution logs contain six successful email submissions, each processing 30 articles.
+
+The status `Email Accepted` indicates successful SMTP acceptance rather than guaranteed inbox delivery.
+
+---
+
+### 🚨 Error Monitoring
+
+A sample failure notification generated using test execution data, demonstrating the error notification format and troubleshooting information.
+
+![Error Notification](screenshots/error-notification.png)
+
+<details>
+<summary><b>🔍 View Detailed Error Information</b></summary>
+
+![Error Details](screenshots/error-details.png)
+
+</details>
+
+---
+
+### 🐳 Self-Hosted Docker Deployment
+
+IntelFlow AI has been successfully migrated from n8n Cloud to a self-hosted Docker environment.
+
+| Configuration | Details |
+|---|---|
+| Docker Version | 29.7.2 |
+| n8n Version | 3.5.6 |
+| Container | `intelflow-n8n` |
+| Local Port | 5678 |
+| Timezone | Asia/Kolkata |
+| Persistent Storage | Docker Volume |
+| Local Pipeline Execution | Successful |
+
+![Docker Deployment](screenshots/docker-deployment.png)
+
+> **Note:** These screenshots demonstrate actual project outputs and tested functionality. AI-generated news summaries, relevance scores, and enterprise insights may require independent factual verification. The error notification uses sample data.
+
 ---
 
 ## 📂 Repository Structure
@@ -295,11 +420,35 @@ This improves operational visibility and helps identify failed workflow executio
 ```text
 intelflow-ai/
 │
+├── screenshots/
+│   ├── workflow.png
+│   ├── newsletter-overview.png
+│   ├── newsletter-article-1.png
+│   ├── newsletter-article-2.png
+│   ├── newsletter-article-3.png
+│   ├── newsletter-article-4.png
+│   ├── newsletter-article-5.png
+│   ├── interview-corner.png
+│   ├── execution-logs.png
+│   ├── error-notification.png
+│   ├── error-details.png
+│   └── docker-deployment.png
+│
 ├── intelflow-ai-workflow.json
 ├── docker-compose.yml
 ├── .gitignore
 ├── README.md
 └── LICENSE
+```
+
+| File / Directory | Purpose |
+|---|---|
+| `intelflow-ai-workflow.json` | Importable n8n automation workflow |
+| `docker-compose.yml` | Self-hosted n8n container configuration |
+| `screenshots/` | Project demonstrations and execution evidence |
+| `.gitignore` | Excludes local data and sensitive configuration files |
+| `README.md` | Project documentation and setup instructions |
+| `LICENSE` | MIT open-source license |
 
 ---
 
@@ -311,6 +460,7 @@ intelflow-ai/
 - Google Gemini API credentials
 - Gmail account with two-step verification and an App Password
 - Google Sheets account
+- Docker and Docker Compose for self-hosted deployment
 
 ### Step 1: Clone the Repository
 
@@ -333,6 +483,8 @@ cd intelflow-ai
 | Google Gemini | Gemini API credentials |
 | Gmail SMTP | Gmail address and App Password |
 | Google Sheets | Google OAuth2 credentials |
+
+Select an available Gemini model supported by your API credentials.
 
 ### Step 4: Configure SMTP
 
@@ -366,12 +518,15 @@ Open workflow settings and associate the Error Trigger workflow.
 
 If using the same workflow for error handling, select the imported workflow itself once available.
 
+Test the error notification using sample data.
+
 ### Step 7: Activate Automation
 
 - Set the timezone to `Asia/Kolkata`.
 - Verify the schedule is set to 8 AM.
 - Test the complete workflow.
 - Publish the workflow.
+- Ensure the hosting environment remains running.
 
 ---
 
@@ -381,9 +536,9 @@ If using the same workflow for error handling, select the imported workflow itse
 ![n8n](https://img.shields.io/badge/n8n-3.5.6-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
 ![Deployment](https://img.shields.io/badge/Local%20Deployment-Tested-success?style=for-the-badge)
 
-IntelFlow AI supports self-hosted deployment using Docker.
+IntelFlow AI supports self-hosted deployment using Docker, reducing dependency on the n8n Cloud subscription.
 
-### Start the application
+### Start the Application
 
 ```bash
 git clone https://github.com/Ananya-0711/intelflow-ai.git
@@ -393,27 +548,51 @@ docker volume create intelflow_n8n_data
 docker compose up -d
 ```
 
-Access n8n at http://localhost:5678.
+Access n8n at:
+
+```text
+http://localhost:5678
+```
 
 Import the workflow JSON and configure the required credentials.
+
+If an existing n8n container already uses port 5678 or the same container name, resolve the conflict before starting Docker Compose.
+
+### Verify the Deployment
+
+```bash
+docker --version
+docker ps --filter "name=intelflow-n8n"
+docker exec intelflow-n8n n8n --version
+```
 
 ### Deployment Features
 
 - Persistent Docker volume
 - Automatic container restart
 - IST timezone configuration
-- Version-pinned n8n image
+- Version-pinned n8n image configuration
 - Local-only port binding
 - Independent credential configuration
+- Portable workflow deployment
+
+> Local Docker deployment and end-to-end workflow execution have been tested. The Docker Compose configuration is provided, but its execution validation remains pending.
+
+> Scheduled executions require Docker and the host machine to remain operational. Local deployment does not provide permanent 24/7 cloud availability.
+
+---
 
 ## 🔐 Security & Responsible AI
 
-- The public workflow export uses placeholder account configuration.
+- Public workflow configuration should contain only placeholder account information.
 - API keys, passwords, and OAuth credentials must be configured separately.
+- Sensitive credentials must never be committed to GitHub.
 - Article content is treated as untrusted input.
 - The AI prompt instructs Gemini to use only supplied article information.
 - Reported facts are distinguished from potential business implications.
 - The model is instructed not to fabricate statistics or article URLs.
+- Personal email addresses are removed from public demonstration screenshots.
+- The local n8n port is bound to localhost.
 
 These prompt-level safeguards reduce risk but do not guarantee factual accuracy or prevent all prompt-injection attacks.
 
@@ -421,7 +600,7 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 
 ## 📊 Project Status
 
-![Release](https://img.shields.io/badge/Release-v1.0-blue?style=flat-square)
+![Release](https://img.shields.io/badge/Release-v1.1-blue?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-LLM%20Automation-purple?style=flat-square)
 
 ### Core Features
@@ -431,7 +610,7 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 - [x] Gemini AI integration
 - [x] Intelligence report generation
 - [x] HTML email delivery
-- [x] Google Sheets logging configuration
+- [x] Google Sheets execution logging
 - [x] Sample error notification testing
 
 ### Deployment & Infrastructure
@@ -442,13 +621,24 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 - [x] Persistent Docker volume configuration
 - [x] End-to-end execution on local n8n
 - [x] Docker Compose configuration
-- [x] Secure credential configuration
+- [x] Credential configuration
+
+### Documentation
+
+- [x] System architecture diagram
+- [x] Installation and setup instructions
+- [x] Docker deployment documentation
+- [x] Workflow execution screenshots
+- [x] Newsletter demonstration
+- [x] Execution monitoring demonstration
+- [x] Error notification demonstration
 
 ### Pending Validation & Enhancements
 
 - [ ] Live scheduled execution validation
 - [ ] Automatic failure-trigger validation
 - [ ] Docker Compose execution validation
+- [ ] Automatic retry mechanisms
 - [ ] Structured AI output validation
 - [ ] Permanent 24/7 cloud deployment
 
@@ -462,7 +652,11 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 - Title-based deduplication cannot identify every semantically similar article.
 - Direct AI-generated HTML may vary between executions.
 - Error notification delivery depends on SMTP availability.
+- Gemini API requests may temporarily fail due to service overload, rate limits, or model availability.
+- Automatic retry and fallback mechanisms are planned enhancements.
 - An empty filtered dataset may prevent downstream report generation.
+- Local scheduled execution depends on the availability of the host machine.
+- Execution identifiers may overlap across separate n8n instances.
 - The current system is an LLM-powered automation workflow, not a fully autonomous AI agent.
 
 ---
@@ -480,7 +674,14 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 | v1.8 | Interactive intelligence dashboard |
 | v2.0 | RAG and agentic research capabilities |
 
-Additional planned improvements include Docker-based local deployment, alternative notification channels, and independent output validation.
+Additional planned improvements include alternative notification channels, model fallback strategies, and independent output validation.
+
+### Release History
+
+| Version | Description |
+|---|---|
+| v1.0 | Initial n8n Cloud workflow with AI intelligence generation, email delivery, and execution monitoring |
+| v1.1 | Self-hosted Docker deployment, successful local execution, Docker Compose configuration, and visual project documentation |
 
 ---
 
@@ -497,7 +698,12 @@ This project demonstrates practical experience in:
 - SMTP and OAuth authentication
 - Execution monitoring and traceability
 - Error handling
+- API reliability considerations
+- Docker containerization
+- Persistent storage management
 - Workflow deployment and portability
+- Technical documentation
+- Responsible AI practices
 
 ---
 
@@ -532,6 +738,6 @@ This project is licensed under the [MIT License](LICENSE).
 
 *Turning information into intelligence.*
 
-Built with n8n and Google Gemini.
+Built with n8n, Google Gemini, and Docker.
 
 </div>
