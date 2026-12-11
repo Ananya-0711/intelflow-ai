@@ -6,7 +6,7 @@
 
 *From scattered news to actionable intelligence — automatically.*
 
-![Version](https://img.shields.io/badge/Version-1.0-2563EB?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-1.1-2563EB?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 ![Status](https://img.shields.io/badge/Status-MVP-success?style=for-the-badge)
 
@@ -17,6 +17,8 @@
 ![RSS](https://img.shields.io/badge/RSS-F88900?style=for-the-badge&logo=rss&logoColor=white)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![JSON](https://img.shields.io/badge/JSON-000000?style=for-the-badge&logo=json&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![Docker Compose](https://img.shields.io/badge/Docker%20Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 **Collect • Process • Analyze • Deliver • Monitor**
 
@@ -24,6 +26,7 @@
 [Features](#-key-features) •
 [Architecture](#-system-architecture) •
 [Setup](#-installation--setup) •
+[Docker](#-docker-deployment) •
 [Roadmap](#-future-roadmap)
 
 </div>
@@ -91,6 +94,8 @@ IntelFlow AI addresses these challenges through automated information collection
 | <img src="https://cdn.simpleicons.org/html5/E34F26" width="35"/> **HTML5** | Newsletter structure |
 | <img src="https://cdn.simpleicons.org/css/663399" width="35"/> **CSS** | Newsletter styling |
 | <img src="https://cdn.simpleicons.org/json/808080" width="35"/> **JSON** | Portable workflow configuration |
+| <img src="https://cdn.simpleicons.org/docker/2496ED" width="35"/> **Docker** | Containerization and self-hosted deployment |
+| <img src="https://cdn.simpleicons.org/docker/2496ED" width="35"/> **Docker Compose** | Container configuration and orchestration |
 
 </div>
 
@@ -289,11 +294,12 @@ This improves operational visibility and helps identify failed workflow executio
 
 ```text
 intelflow-ai/
-|
-|-- intelflow-ai-workflow.json
-|-- README.md
-|-- LICENSE
-```
+│
+├── intelflow-ai-workflow.json
+├── docker-compose.yml
+├── .gitignore
+├── README.md
+└── LICENSE
 
 ---
 
@@ -400,14 +406,6 @@ Import the workflow JSON and configure the required credentials.
 - Local-only port binding
 - Independent credential configuration
 
-### Deployment Status
-
-- [x] n8n Cloud deployment
-- [x] Self-hosted Docker deployment
-- [x] End-to-end pipeline execution
-- [ ] Docker Compose configuration testing
-- [ ] Permanent 24/7 cloud hosting
-
 ## 🔐 Security & Responsible AI
 
 - The public workflow export uses placeholder account configuration.
@@ -426,6 +424,8 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 ![Release](https://img.shields.io/badge/Release-v1.0-blue?style=flat-square)
 ![Architecture](https://img.shields.io/badge/Architecture-LLM%20Automation-purple?style=flat-square)
 
+### Core Features
+
 - [x] Multi-source RSS ingestion
 - [x] Data filtering and preprocessing
 - [x] Gemini AI integration
@@ -433,10 +433,24 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 - [x] HTML email delivery
 - [x] Google Sheets logging configuration
 - [x] Sample error notification testing
+
+### Deployment & Infrastructure
+
+- [x] n8n Cloud deployment
 - [x] Scheduled workflow publishing
+- [x] Self-hosted Docker deployment
+- [x] Persistent Docker volume configuration
+- [x] End-to-end execution on local n8n
+- [x] Docker Compose configuration
+- [x] Secure credential configuration
+
+### Pending Validation & Enhancements
+
 - [ ] Live scheduled execution validation
 - [ ] Automatic failure-trigger validation
-- [ ] Structured output validation
+- [ ] Docker Compose execution validation
+- [ ] Structured AI output validation
+- [ ] Permanent 24/7 cloud deployment
 
 ---
 
@@ -457,12 +471,13 @@ These prompt-level safeguards reduce risk but do not guarantee factual accuracy 
 
 | Version | Planned Enhancement |
 |---|---|
-| v1.1 | Retry mechanisms and stronger error recovery |
-| v1.2 | Additional news sources and configurable categories |
-| v1.3 | Structured JSON output and deterministic HTML templates |
-| v1.4 | Semantic deduplication using embeddings |
-| v1.5 | Historical intelligence and trend analytics |
-| v1.6 | Interactive intelligence dashboard |
+| v1.2 | Permanent 24/7 cloud deployment |
+| v1.3 | Retry mechanisms and stronger error recovery |
+| v1.4 | Additional news sources and configurable categories |
+| v1.5 | Structured JSON output and deterministic HTML templates |
+| v1.6 | Semantic deduplication using embeddings |
+| v1.7 | Historical intelligence and trend analytics |
+| v1.8 | Interactive intelligence dashboard |
 | v2.0 | RAG and agentic research capabilities |
 
 Additional planned improvements include Docker-based local deployment, alternative notification channels, and independent output validation.
