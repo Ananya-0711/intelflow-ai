@@ -369,6 +369,45 @@ If using the same workflow for error handling, select the imported workflow itse
 
 ---
 
+## 🐳 Docker Deployment
+
+![Docker](https://img.shields.io/badge/Docker-29.7.2-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![n8n](https://img.shields.io/badge/n8n-3.5.6-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
+![Deployment](https://img.shields.io/badge/Local%20Deployment-Tested-success?style=for-the-badge)
+
+IntelFlow AI supports self-hosted deployment using Docker.
+
+### Start the application
+
+```bash
+git clone https://github.com/Ananya-0711/intelflow-ai.git
+cd intelflow-ai
+
+docker volume create intelflow_n8n_data
+docker compose up -d
+```
+
+Access n8n at http://localhost:5678.
+
+Import the workflow JSON and configure the required credentials.
+
+### Deployment Features
+
+- Persistent Docker volume
+- Automatic container restart
+- IST timezone configuration
+- Version-pinned n8n image
+- Local-only port binding
+- Independent credential configuration
+
+### Deployment Status
+
+- [x] n8n Cloud deployment
+- [x] Self-hosted Docker deployment
+- [x] End-to-end pipeline execution
+- [ ] Docker Compose configuration testing
+- [ ] Permanent 24/7 cloud hosting
+
 ## 🔐 Security & Responsible AI
 
 - The public workflow export uses placeholder account configuration.
